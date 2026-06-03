@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG-Agent Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="layers" class="logo-icon"></i>
+                <h2>RAG-Agent</h2>
+            </div>
+
+            <button class="new-chat-btn">
+                <i data-lucide="plus"></i> New Query
+            </button>
+
+            <div class="email-settings"
+                style="margin-top: 20px; padding: 10px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+                <h4 style="margin-bottom: 10px; font-size: 0.9rem; color: var(--text-secondary);">Real-Time Email Inbox
+                </h4>
+                <input type="email" id="email-address" placeholder="Your Email (or 'demo')"
+                    style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 4px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 0.8rem;">
+                <input type="password" id="email-password" placeholder="App Password"
+                    style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 4px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 0.8rem;">
+                <button class="new-chat-btn" id="sync-email-btn"
+                    style="width: 100%; background: var(--accent-blue); padding: 8px; font-size: 0.85rem;">
+                    <i data-lucide="mail" style="width: 16px; height: 16px;"></i> Connect & Sync
+                </button>
+            </div>
+
+            <div class="history-section">
+                <h3>Recent Queries</h3>
+                <ul class="history-list">
+                    <li class="history-item active">
+                        <i data-lucide="message-square"></i>
+                        <span>Legal Contract Review</span>
+                    </li>
+                    <li class="history-item">
+                        <i data-lucide="message-square"></i>
+                        <span>Email Summary</span>
+                    </li>
+                    <li class="history-item">
+                        <i data-lucide="message-square"></i>
+                        <span>Sales Data Query</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">KA</div>
+                    <span>KAHE Admin</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <!-- Pipeline Visualizer -->
+            <div class="pipeline-visualizer glass-panel">
+                <div class="pipeline-step" id="step-embed">
+                    <i data-lucide="file-text"></i>
+                    <span>Query<br>Embedding</span>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="step-retrieve">
+                    <i data-lucide="database"></i>
+                    <span>ChromaDB<br>Search</span>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="step-rerank">
+                    <i data-lucide="list-ordered"></i>
+                    <span>Cross-Encoder<br>Reranking</span>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="step-generate">
+                    <i data-lucide="cpu"></i>
+                    <span>LLM<br>Generation</span>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step" id="step-evaluate">
+                    <i data-lucide="check-circle"></i>
+                    <span>Self<br>Improvement</span>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container" id="chat-container">
+                <!-- Welcome Message dynamically added, or hardcoded for layout -->
+                <div class="welcome-screen">
+                    <div class="welcome-icon"><i data-lucide="bot"></i></div>
+                    <h1>RAG-Agent v1</h1>
+                    <p>Self-Improving Multi-Domain Retrieval System</p>
+                    <div class="suggestion-chips">
+                        <button
+                            onclick="document.getElementById('query-input').value='Analyze this Grande Communications Service Agreement for risks.'; document.getElementById('query-input').focus();">Analyze
+                            Legal Contract</button>
+                        <button
+                            onclick="document.getElementById('query-input').value='Summarize the latest emails regarding the AESLC dataset.'; document.getElementById('query-input').focus();">Summarize
+                            Emails</button>
+                        <button
+                            onclick="document.getElementById('query-input').value='What are the details of the RAG architecture?'; document.getElementById('query-input').focus();">Ask
+                            General Knowledge</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area glass-panel">
+                <div class="input-wrapper">
+                    <!-- Hidden file input triggered by the attach button -->
+                    <input type="file" id="file-input" style="display: none;" accept=".txt,.pdf,.docx,.pptx">
+                    <button class="attach-btn" id="attach-btn" title="Attach Document"><i
+                            data-lucide="paperclip"></i></button>
+
+                    <textarea id="query-input" placeholder="Ask RAG-Agent a question..." rows="1"></textarea>
+                    <button class="send-btn" id="send-btn" title="Send Query"><i data-lucide="send"></i></button>
+                </div>
+                <!-- Display selected file name -->
+                <div id="file-display"
+                    style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; margin-left: 12px; display: none;">
+                    <i data-lucide="file"
+                        style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i>
+                    <span id="file-name" style="vertical-align: middle;">No file selected</span>
+                    <button id="remove-file-btn"
+                        style="background: none; border: none; color: var(--accent-red); cursor: pointer; margin-left: 8px; vertical-align: middle;"
+                        title="Remove file"><i data-lucide="x" style="width: 12px; height: 12px;"></i></button>
+                </div>
+                <div class="input-footer">
+                    <span>Powered by flan-t5-large & all-MiniLM-L6-v2</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Insights Panel -->
+        <aside class="insights-panel glass-panel">
+            <div class="panel-header">
+                <h3><i data-lucide="activity"></i> Agent Insights</h3>
+            </div>
+            <div class="panel-content" id="insight-content">
+                <div class="empty-insights">
+                    <i data-lucide="inbox"></i>
+                    <p>Run a query to see domain-specific insights here.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Template for Legal Agent Insight -->
+    <template id="tpl-legal-insight">
+        <div class="insight-card">
+            <h4><i data-lucide="scale"></i> Legal Risk Scorer</h4>
+            <div class="metric-row">
+                <span>Overall Risk:</span>
+                <span class="badge high">High</span>
+            </div>
+            <p class="summary-text">Identified 3 problematic clauses in the Grande Communications Agreement.</p>
+            <div class="clause-item">
+                <strong>Non-Disturbance:</strong> <span class="badge medium">Med</span>
+                <p>Missing signature dependencies from Gran...</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template for Email Agent Insight -->
+    <template id="tpl-email-insight">
+        <div class="insight-card">
+            <h4><i data-lucide="mail"></i> Email Action Agent</h4>
+            <ul class="task-list">
+                <li><input type="checkbox"> Process Service Agreement</li>
+                <li><input type="checkbox"> Obtain Non-Disturbance document</li>
+            </ul>
+            <button class="action-btn">Draft Reply</button>
+        </div>
+    </template>
+
+    <script src="app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
