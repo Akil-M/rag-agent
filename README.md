@@ -1,7 +1,6 @@
-# RAG-Agent v1
+# RAG-Agent: A Multi-Domain Self-Improving Retrieval-Augmented Generation System for Enterprise-Scale Email and Legal Analytics
 
 [![IEEE Publication](https://img.shields.io/badge/IEEE-Conference_Publication-blue.svg)](https://ieeexplore.ieee.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 
 This repository contains the source code for the IEEE Conference Publication project: **"RAG-Agent v1: A Multi-Domain Retrieval-Augmented Generation Architecture"**. 
@@ -82,20 +81,6 @@ Once the services are running, navigate to `http://localhost:8000` in your web b
 2. **Email Analysis**: Input your IMAP credentials (or use the default `demo` credentials) to fetch recent emails, summarize them, and automatically extract actionable tasks.
 3. **Task Drafting**: Use the AI to generate professional draft replies for the extracted tasks.
 
-## Citation
 
-If you use this code for your research, please cite our IEEE Conference paper:
 
-```bibtex
-@inproceedings{ragagent202x,
-  title={RAG-Agent v1: A Multi-Domain Retrieval-Augmented Generation Architecture},
-  author={[Your Name(s)]},
-  booktitle={Proceedings of the [IEEE Conference Name]},
-  year={[Year]},
-  organization={IEEE}
-}
-```
 
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
